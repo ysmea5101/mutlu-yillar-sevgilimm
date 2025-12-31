@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutlu Yıllar Esra'm</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: radial-gradient(circle, #2b0c1e 0%, #000000 100%);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Giriş Ekranı (Müzik İçin Gerekli) */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+
+        #start-btn {
+            padding: 15px 40px;
+            font-size: 24px;
+            background: #d63384;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Great Vibes', cursive;
+            box-shadow: 0 0 20px rgba(214, 51, 132, 0.7);
+            animation: pulseBtn 2s infinite;
+        }
+
+        @keyframes pulseBtn {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Ana İçerik */
+        .container {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            opacity: 0; /* Başlangıçta gizli */
+            transition: opacity 2s ease;
+        }
+
+        /* Üst Yazı */
+        .top-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #ff99cc;
+            text-shadow: 0 0 15px rgba(255, 153, 204, 0.6);
+            margin-top: 20px;
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Orta Kısım - Kalpler ve Çiçekler */
+        .center-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .heart-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* CSS Kalp */
+        .heart {
+            background-color: #e91e63;
+            width: 100px;
+            height: 100px;
+            position: relative;
+            transform: rotate(-45deg);
+            animation: beat 1.2s infinite;
+            box-shadow: 0 0 40px #e91e63;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            background-color: #e91e63;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart::before { top: -50px; left: 0; }
+        .heart::after { top: 0; left: 50px; }
+
+        @keyframes beat {
+            0% { transform: scale(1) rotate(-45deg); }
+            50% { transform: scale(1.2) rotate(-45deg); }
+            100% { transform: scale(1) rotate(-45deg); }
+        }
+
+        /* Çiçekler */
+        .flowers {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            animation: spin 20s linear infinite;
+            pointer-events: none;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 2rem;
+        }
+
+        /* Çiçek Pozisyonları */
+        .f1 { top: 0; left: 50%; transform: translateX(-50%); }
+        .f2 { bottom: 0; left: 50%; transform: translateX(-50%); }
+        .f3 { top: 50%; left: 0; transform: translateY(-50%); }
+        .f4 { top: 50%; right: 0; transform: translateY(-50%); }
+        .f5 { top: 15%; left: 15%; }
+        .f6 { top: 15%; right: 15%; }
+        .f7 { bottom: 15%; left: 15%; }
+        .f8 { bottom: 15%; right: 15%; }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        /* Alt Yazı */
+        .bottom-text {
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Arka Plan Efekti (Kar/Kalp Yağmuru) */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #fff;
+            user-select: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/10/05/audio_686940087c.mp3?filename=romantic-piano-123289.mp3" type="audio/mpeg">
+        Tarayıcın bu sesi desteklemiyor reis.
+    </audio>
+
+    <div id="overlay">
+        <button id="start-btn">Sürprizi Aç ❤️</button>
+    </div>
+
+    <div class="container" id="main-content">
+        <div class="top-text">Mutlu Yıllar Esra'm</div>
+
+        <div class="center-visual">
+            <div class="flowers">
+                <span class="flower f1">🌹</span>
+                <span class="flower f2">🌹</span>
+                <span class="flower f3">🌸</span>
+                <span class="flower f4">🌸</span>
+                <span class="flower f5">🌺</span>
+                <span class="flower f6">🌺</span>
+                <span class="flower f7">🌷</span>
+                <span class="flower f8">🌷</span>
+            </div>
+            <div class="heart-container">
+                <div class="heart"></div>
+            </div>
+        </div>
+
+        <div class="bottom-text">
+            Yeni yılda da seni her gün daha fazla sevmeye devam edeceğim,<br>
+            yeni yılın kutlu olsun.
+        </div>
+    </div>
+
+    <div class="snow-container" id="snow-container"></div>
+
+    <script>
+        // Başlangıç Butonu İşlevi
+        document.getElementById('start-btn').addEventListener('click', function() {
+            const overlay = document.getElementById('overlay');
+            const content = document.getElementById('main-content');
+            const music = document.getElementById('bg-music');
+
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                content.style.opacity = '1';
+                // Müziği başlat
+                music.volume = 0.5;
+                music.play().catch(e => console.log("Müzik hatası: ", e));
+                // Yağmur efektini başlat
+                createSnow();
+            }, 1000);
+        });
+
+        // Kalp/Kar Yağmuru Efekti
+        function createSnow() {
+            const container = document.getElementById('snow-container');
+            const symbols = ['❤️', '❄️', '✨', '💖'];
+            
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.classList.add('snowflake');
+                el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = Math.random() * 3 + 2 + 's';
+                el.style.fontSize = Math.random() * 10 + 10 + 'px';
+                el.style.opacity = Math.random();
+                
+                container.appendChild(el);
+                
+                // Temizlik
+                setTimeout(() => {
+                    el.remove();
+                }, 5000);
+            }, 100);
+        }
+    </script>
+</body>
+</html>
